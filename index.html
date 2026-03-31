@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NeuroDrive – Train Your Mind, Race Your Limits</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+:root{--bg:#09090f;--bg2:#0d0d1a;--bg3:#111122;--cyan:#00e5ff;--cyan-glow:rgba(0,229,255,0.18);--cyan-border:rgba(0,229,255,0.22);--text:#dde3ee;--muted:#7a8799;--red:#ff4455}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Mono','Courier New',monospace;min-height:100vh;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}a:hover{opacity:.75}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:58px;background:rgba(9,9,15,.96);border-bottom:1px solid var(--cyan-border);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem}
+.nav-logo{display:flex;align-items:center;gap:.7rem;color:var(--cyan);font-size:.82rem;font-weight:700;letter-spacing:.18em}
+.logo-sq{width:34px;height:34px;border:1.5px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--cyan)}
+.nav-links{display:flex;gap:1.8rem;font-size:.72rem;letter-spacing:.12em}
+.nav-links a{color:var(--muted);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-cta{border:1px solid var(--cyan);color:var(--cyan);padding:.35rem 1rem;font-size:.7rem;letter-spacing:.12em;font-family:inherit;cursor:pointer;background:transparent;transition:background .2s}
+.nav-cta:hover{background:var(--cyan-glow)}
+
+/* HERO */
+.hero-section{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:7rem 2.5rem 4rem;max-width:960px;margin:0 auto;
+  position:relative;
+}
+.hero-eyebrow{font-size:.65rem;letter-spacing:.4em;color:var(--cyan);opacity:.6;margin-bottom:1.5rem}
+.hero-title{
+  font-size:clamp(2.8rem,7vw,5rem);
+  line-height:1.05;letter-spacing:.03em;margin-bottom:1.5rem;
+}
+.hero-title span{color:var(--cyan);text-shadow:0 0 40px rgba(0,229,255,.35)}
+.hero-sub{color:var(--muted);font-size:.95rem;line-height:1.9;max-width:520px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--cyan);color:#09090f;
+  padding:.7rem 1.8rem;font-size:.78rem;letter-spacing:.14em;
+  font-family:inherit;font-weight:700;cursor:pointer;border:none;
+  transition:opacity .2s;
+}
+.btn-primary:hover{opacity:.85}
+.btn-ghost{
+  border:1px solid var(--cyan-border);color:var(--cyan);
+  padding:.7rem 1.8rem;font-size:.78rem;letter-spacing:.14em;
+  font-family:inherit;cursor:pointer;background:transparent;
+  transition:background .2s;
+}
+.btn-ghost:hover{background:var(--cyan-glow)}
+.hero-stats{
+  display:flex;gap:3rem;margin-top:4rem;
+  padding-top:2rem;border-top:1px solid var(--cyan-border);
+  flex-wrap:wrap;
+}
+.stat-item .val{font-size:2rem;font-weight:700;color:var(--cyan);letter-spacing:.04em}
+.stat-item .lbl{font-size:.62rem;letter-spacing:.25em;color:var(--muted);margin-top:.2rem}
+
+/* Grid decoration lines */
+.grid-lines{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.035}
+.grid-lines::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--cyan) 1px,transparent 1px),linear-gradient(90deg,var(--cyan) 1px,transparent 1px);background-size:80px 80px}
+
+/* SECTIONS */
+.sections{position:relative;z-index:1}
+.sections-inner{max-width:960px;margin:0 auto;padding:5rem 2.5rem}
+.sec-label{font-size:.62rem;letter-spacing:.35em;color:var(--cyan);opacity:.6;margin-bottom:2rem}
+.sections-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:750px){.sections-grid{grid-template-columns:1fr}}
+
+.sec-card{
+  display:block;
+  background:var(--bg2);border:1px solid var(--cyan-border);
+  border-radius:3px;padding:2rem;
+  position:relative;overflow:hidden;
+  transition:border-color .25s,background .25s;
+}
+.sec-card:hover{border-color:var(--cyan);background:var(--bg3);opacity:1}
+.sec-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--cyan);opacity:.4}
+.sec-num{font-size:.62rem;letter-spacing:.3em;color:var(--cyan);opacity:.5;margin-bottom:1rem}
+.sec-card h3{font-size:.88rem;letter-spacing:.12em;color:var(--text);margin-bottom:.6rem}
+.sec-card p{color:var(--muted);font-size:.8rem;line-height:1.8;margin-bottom:1.2rem}
+.sec-arrow{font-size:.8rem;color:var(--cyan);opacity:.6}
+
+/* WHAT IS IT */
+.about-strip{background:var(--bg2);border-top:1px solid var(--cyan-border);border-bottom:1px solid var(--cyan-border)}
+.about-inner{max-width:960px;margin:0 auto;padding:5rem 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:700px){.about-inner{grid-template-columns:1fr;gap:2rem}}
+.about-text h2{font-size:1.6rem;letter-spacing:.05em;margin-bottom:1rem}
+.about-text p{color:var(--muted);line-height:1.9;font-size:.9rem;margin-bottom:1rem}
+.about-visual{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.av-box{background:var(--bg);border:1px solid var(--cyan-border);border-radius:3px;padding:1.2rem;text-align:center}
+.av-box .av-icon{font-size:1.6rem;margin-bottom:.5rem}
+.av-box .av-label{font-size:.65rem;letter-spacing:.2em;color:var(--muted)}
+.av-box .av-val{font-size:1rem;font-weight:700;color:var(--cyan);margin-bottom:.2rem}
+
+/* Footer */
+footer{max-width:960px;margin:0 auto;border-top:1px solid var(--cyan-border);padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.72rem;color:var(--muted)}
+footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
+.foot-links{display:flex;gap:1.8rem}
+@media(max-width:680px){.nav-links{display:none}.hero-title{font-size:2.4rem}.hero-section{padding:5rem 1.5rem 3rem}}
+</style>
+</head>
+<body>
+<div class="grid-lines"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-sq">ND</div>NEURODRIVE</a>
+  <div class="nav-links">
+    <a href="about.html">About</a>
+    <a href="features.html">Features</a>
+    <a href="tech.html">Tech</a>
+    <a href="design.html">Design</a>
+    <a href="sponsor.html">Sponsor</a>
+    <a href="team.html">Team</a>
+    <a href="timeline.html">Timeline</a>
+  </div>
+  <a href="team.html" class="nav-cta">Support Us</a>
+</nav>
+
+<div style="position:relative;z-index:1">
+<div class="hero-section">
+  <p class="hero-eyebrow">Unity 3D Racing Game · Kickstarter Project · IB MYP Design</p>
+  <h1 class="hero-title">NEURO<span>DRIVE</span></h1>
+  <p class="hero-sub">A 3D racing game that combines the thrill of high-speed competition with cognitive skill development — improving your reaction speed and focus while you race.</p>
+  <div class="hero-btns">
+    <a href="about.html" class="btn-primary">Explore the Project</a>
+    <a href="features.html" class="btn-ghost">See Features</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="val">3D</div><div class="lbl">Unity Engine</div></div>
+    <div class="stat-item"><div class="val">C#</div><div class="lbl">Language</div></div>
+    <div class="stat-item"><div class="val">2</div><div class="lbl">Team Members</div></div>
+    <div class="stat-item"><div class="val">7</div><div class="lbl">Week Timeline</div></div>
+  </div>
+</div>
+</div>
+
+<!-- About strip -->
+<div class="about-strip">
+  <div class="about-inner">
+    <div class="about-text">
+      <p style="font-size:.65rem;letter-spacing:.35em;color:var(--cyan);opacity:.6;margin-bottom:.8rem">WHAT IS NEURODRIVE?</p>
+      <h2>Train Your Mind.<br/>Race Your Limits.</h2>
+      <p>NeuroDrive is a 3D racing game built in Unity where players control a car on a dynamic track, dodging obstacles and reacting to environmental changes at high speed.</p>
+      <p>Most games focus purely on entertainment. NeuroDrive bridges the gap between fun and cognitive training — measuring your reaction time on every obstacle and turning each race into a personal performance report.</p>
+      <a href="about.html" style="font-size:.78rem;color:var(--cyan);letter-spacing:.1em">Read full description →</a>
+    </div>
+    <div class="about-visual">
+      <div class="av-box"><div class="av-icon">🧠</div><div class="av-val">Reaction</div><div class="av-label">Training</div></div>
+      <div class="av-box"><div class="av-icon">🏎️</div><div class="av-val">3D Racing</div><div class="av-label">Engine</div></div>
+      <div class="av-box"><div class="av-icon">📊</div><div class="av-val">Live Score</div><div class="av-label">System</div></div>
+      <div class="av-box"><div class="av-icon">⚡</div><div class="av-val">Fast HUD</div><div class="av-label">Overlay</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Sections grid -->
+<div class="sections">
+  <div class="sections-inner">
+    <p class="sec-label">EXPLORE THE PROJECT</p>
+    <div class="sections-grid">
+      <a href="about.html" class="sec-card">
+        <p class="sec-num">01</p>
+        <h3>Project Description</h3>
+        <p>What NeuroDrive is, the problem it solves, and what makes it unique.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+      <a href="features.html" class="sec-card">
+        <p class="sec-num">02</p>
+        <h3>Full Functionality</h3>
+        <p>How the game works step-by-step, with visuals and system logic explained.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+      <a href="tech.html" class="sec-card">
+        <p class="sec-num">03</p>
+        <h3>Technical Requirements</h3>
+        <p>The full technology stack — from Unity engine to GitHub deployment.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+      <a href="design.html" class="sec-card">
+        <p class="sec-num">04</p>
+        <h3>Sketches & Design</h3>
+        <p>Finalized digital UI prototype for all four core screens of NeuroDrive.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+      <a href="sponsor.html" class="sec-card">
+        <p class="sec-num">05</p>
+        <h3>Sponsor Interview</h3>
+        <p>19-question interview with our sponsor and the key lessons we applied.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+      <a href="team.html" class="sec-card">
+        <p class="sec-num">06</p>
+        <h3>About the Authors</h3>
+        <p>Meet Yeskendir and Amir — their roles, skills, and motivation.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+    </div>
+    <div style="margin-top:1.2rem">
+      <a href="timeline.html" class="sec-card" style="display:block">
+        <p class="sec-num">07</p>
+        <h3>Timeline & Future Plans</h3>
+        <p>Our 7-week development roadmap and features planned for future versions of NeuroDrive.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html" class="nav-logo"><div class="logo-sq" style="width:26px;height:26px;font-size:.6rem">ND</div>&nbsp;NEURODRIVE</a>
+  <div class="foot-links"><a href="about.html">About</a><a href="team.html">Team</a><a href="timeline.html">Timeline</a></div>
+  <span>© 2025 NeuroDrive Team · All rights reserved</span>
+</footer>
+</body>
+</html>
